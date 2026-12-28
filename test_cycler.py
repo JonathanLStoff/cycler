@@ -396,3 +396,12 @@ def test_imul_int_and_empty_repetition_preserves_keys():
 
     with pytest.raises(TypeError):
         styles *= 'invalid'  # type: ignore[operator]
+
+
+def test_html_repr_preserves_literal_labels():
+    c = cycler("A&B", ["<low>", "x & y"])
+    assert c._repr_html_() == (
+        "<table><th>'A&amp;B'</th>"
+        "<tr><td>'&lt;low&gt;'</td></tr>"
+        "<tr><td>'x &amp; y'</td></tr></table>"
+    )
